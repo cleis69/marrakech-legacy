@@ -15,6 +15,8 @@ export type TexteMerci = {
   rappel: string;
   whatsapp: { titre: string; texte: string; message: string };
   appeler: { titre: string };
+  /** Appel vidéo réservé dans Google Agenda (`contact.rendezVous`) ; caché tant que le lien est vide. */
+  video: { titre: string; texte: string; lien: string; court: string };
   villas: { titre: string; texte: string };
 };
 
@@ -36,6 +38,12 @@ export const merci: Record<Langue, TexteMerci> = {
       message: "Bonjour, je souhaite recevoir la liste des villas CITYSTAR encore disponibles.",
     },
     appeler: { titre: "Appeler un consultant" },
+    video: {
+      titre: "Réserver un appel vidéo",
+      court: "Réserver un appel",
+      texte: "30 minutes avec un consultant, au créneau de votre choix",
+      lien: "ou réserver un appel vidéo",
+    },
     villas: { titre: "Découvrir les villas", texte: "Plans, surfaces et visite 360°" },
   },
   en: {
@@ -54,6 +62,12 @@ export const merci: Record<Langue, TexteMerci> = {
       message: "Hello, I would like to receive the list of CITYSTAR villas still available.",
     },
     appeler: { titre: "Call a consultant" },
+    video: {
+      titre: "Book a video call",
+      court: "Book a call",
+      texte: "30 minutes with a consultant, at a time that suits you",
+      lien: "or book a video call",
+    },
     villas: { titre: "Discover the villas", texte: "Floor plans, surfaces and 360° tour" },
   },
   es: {
@@ -72,6 +86,12 @@ export const merci: Record<Langue, TexteMerci> = {
       message: "Hola, me gustaría recibir la lista de villas CITYSTAR aún disponibles.",
     },
     appeler: { titre: "Llamar a un consultor" },
+    video: {
+      titre: "Reservar una videollamada",
+      court: "Reservar una llamada",
+      texte: "30 minutos con un consultor, en el horario que prefiera",
+      lien: "o reservar una videollamada",
+    },
     villas: { titre: "Descubrir las villas", texte: "Planos, superficies y visita 360°" },
   },
   it: {
@@ -90,6 +110,12 @@ export const merci: Record<Langue, TexteMerci> = {
       message: "Buongiorno, vorrei ricevere l'elenco delle ville CITYSTAR ancora disponibili.",
     },
     appeler: { titre: "Chiamare un consulente" },
+    video: {
+      titre: "Prenotare una videochiamata",
+      court: "Prenotare una chiamata",
+      texte: "30 minuti con un consulente, nell’orario che preferisce",
+      lien: "o prenotare una videochiamata",
+    },
     villas: { titre: "Scoprire le ville", texte: "Planimetrie, superfici e visita a 360°" },
   },
   nl: {
@@ -108,6 +134,12 @@ export const merci: Record<Langue, TexteMerci> = {
       message: "Hallo, ik ontvang graag de lijst met nog beschikbare CITYSTAR-villa's.",
     },
     appeler: { titre: "Een consultant bellen" },
+    video: {
+      titre: "Een videogesprek plannen",
+      court: "Gesprek plannen",
+      texte: "30 minuten met een consultant, op een moment dat u uitkomt",
+      lien: "of een videogesprek plannen",
+    },
     villas: { titre: "De villa’s ontdekken", texte: "Plattegronden, oppervlakten en 360°-tour" },
   },
   no: {
@@ -125,6 +157,12 @@ export const merci: Record<Langue, TexteMerci> = {
       message: "Hei, jeg vil gjerne få listen over CITYSTAR-villaer som fortsatt er ledige.",
     },
     appeler: { titre: "Ring en konsulent" },
+    video: {
+      titre: "Bestill en videosamtale",
+      court: "Bestill en samtale",
+      texte: "30 minutter med en konsulent, når det passer deg",
+      lien: "eller bestill en videosamtale",
+    },
     villas: { titre: "Se villaene", texte: "Planløsninger, arealer og 360°-visning" },
   },
   ar: {
@@ -143,6 +181,12 @@ export const merci: Record<Langue, TexteMerci> = {
       message: "مرحبًا، أودّ الحصول على قائمة فلل CITYSTAR التي ما زالت متاحة.",
     },
     appeler: { titre: "الاتصال بمستشار" },
+    video: {
+      titre: "حجز مكالمة فيديو",
+      court: "حجز مكالمة",
+      texte: "30 دقيقة مع مستشار، في الموعد الذي يناسبك",
+      lien: "أو احجز مكالمة فيديو",
+    },
     villas: { titre: "اكتشاف الفلل", texte: "المخططات والمساحات وجولة \u2066360°\u2069" },
   },
 };

@@ -909,10 +909,9 @@ const fr = {
       budget: {
         titre: "Budget",
         choix: [
-          "Moins de 800 k€",
-          "De 800 k€ à 1 M€",
-          "De 1 à 1,5 M€",
-          "Plus de 1,5 M€",
+          "Moins de 850 k€",
+          "De 850 k€ à 1,2 M€",
+          "Plus de 1,2 M€",
         ],
       },
     },
@@ -1791,7 +1790,7 @@ const en: Textes = {
       },
       budget: {
         titre: "Budget",
-        choix: ["Under €800k", "€800k to €1M", "€1M to €1.5M", "Over €1.5M"],
+        choix: ["Under €850k", "€850k to €1.2M", "Over €1.2M"],
       },
     },
     message: "Your message",

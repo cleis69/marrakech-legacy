@@ -1,0 +1,27 @@
+/* Avancement du chantier : la villa en grand, puis l'entrée, la piscine et le jardin. */
+.ch { padding: clamp(3rem, 7vw, 6rem) 14px; background: var(--paper); }
+.ch-tete { max-width: 40rem; margin: 0 auto 2rem; text-align: center; }
+.ch-kicker { font-size: .68rem; letter-spacing: .18em; text-transform: uppercase; color: var(--bronze-text); }
+.ch-tete h2 { margin: .6rem 0 .9rem; font: 400 clamp(2rem, 4.4vw, 3.2rem)/1.05 "Italiana", serif; color: var(--ink); }
+.ch-tete > p:last-child { font-size: .98rem; line-height: 1.6; color: color-mix(in oklab, var(--ink) 75%, transparent); }
+.ch-photos { display: grid; grid-template-columns: 2fr 1fr 1fr; grid-template-rows: repeat(2, clamp(14rem, 22vw, 19rem)); gap: 14px; max-width: 1280px; margin: 0 auto; }
+.ch-photos li:first-child { grid-row: span 2; }
+.ch-photos li:last-child { grid-column: span 2; }
+.ch-photos figure { position: relative; height: 100%; min-height: 14rem; margin: 0; overflow: hidden; border-radius: 22px; }
+.ch-photos img { width: 100%; height: 100%; object-fit: cover; }
+.ch-photos li:nth-child(2) img { object-position: 50% 70%; }
+.ch-photos li:nth-child(3) img { object-position: 50% 62%; }
+.ch-photos li:nth-child(4) img { object-position: 50% 60%; }
+.ch-photos figcaption { position: absolute; inset: auto 0 0 0; padding: 2.4rem 1.2rem 1rem; background: linear-gradient(to top, rgb(0 0 0 / .55), transparent); color: var(--cream); font: 400 1.5rem/1.1 "Italiana", serif; }
+.ch-note { margin-top: 1rem; text-align: center; font-size: .78rem; color: var(--muted-foreground); }
+
+@media (max-width: 760px) {
+  .ch-photos { grid-template-columns: 1fr 1fr; grid-template-rows: none; gap: 8px; }
+  .ch-photos li:first-child { grid-column: span 2; grid-row: auto; }
+  .ch-photos li:last-child { grid-column: auto; }
+  .ch-photos li:first-child figure { aspect-ratio: 4 / 3; }
+  .ch-photos li:not(:first-child) figure { aspect-ratio: 3 / 4; min-height: 0; }
+  .ch-photos li:nth-child(4) { grid-column: span 2; }
+  .ch-photos li:nth-child(4) figure { aspect-ratio: 4 / 3; }
+  .ch-photos figcaption { font-size: 1.2rem; padding: 2rem .9rem .8rem; }
+}

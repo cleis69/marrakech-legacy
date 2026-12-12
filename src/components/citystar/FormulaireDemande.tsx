@@ -33,7 +33,7 @@ export const QUESTIONS = [
     ["residence_principale", "residence_secondaire", "investissement_locatif", "patrimonial"],
   ],
   ["horizon", "citystar_horizon", ["3_mois", "3_6_mois", "6_12_mois"]],
-  ["budget", "citystar_budget", ["moins_800k", "800k_1m", "1_1_5m", "plus_1_5m"]],
+  ["budget", "citystar_budget", ["moins_850k", "850k_1_2m", "plus_1_2m"]],
 ] as const;
 
 /**

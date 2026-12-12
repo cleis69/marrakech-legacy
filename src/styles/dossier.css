@@ -276,6 +276,7 @@
 .dh-whatsapp { display: inline-flex; align-items: center; gap: .45rem; color: color-mix(in oklab, var(--cream) 88%, transparent); font-size: .92rem; text-decoration: none; }
 .dh-whatsapp svg { width: 1.05rem; height: 1.05rem; color: #25d366; }
 .dh-whatsapp:hover, .dh-whatsapp:focus-visible { text-decoration: underline; text-underline-offset: .2em; }
+.dh-video svg { color: var(--sand); }
 
 /* Le formulaire en étapes : la photo en tête (à gauche sur grand écran), puis une question par écran. */
 .df2 { padding: 14px 14px 0; background: var(--paper); scroll-margin-top: 5rem; }
@@ -333,6 +334,7 @@
 .dap-bouton svg { width: 1rem; height: 1rem; }
 .dap-whatsapp { display: inline-flex; align-items: center; gap: .45rem; color: var(--ink); font-size: .92rem; text-decoration: none; }
 .dap-whatsapp svg { width: 1.05rem; height: 1.05rem; color: #25d366; }
+.dap-video svg { color: var(--bronze-text); }
 .dap-bureau { display: grid; gap: .3rem; width: 100%; margin-top: .4rem; padding-top: 1rem; border-top: 1px solid var(--border); font-size: .88rem; color: var(--muted-foreground); }
 .dap-bureau a { display: inline-flex; align-items: center; justify-content: center; gap: .4rem; color: var(--ink); text-decoration: none; }
 .dap-bureau svg { width: .95rem; height: .95rem; }
@@ -414,6 +416,21 @@ a.fe-option { text-decoration: none; }
 /* Le bandeau occupe le haut : l'en-tête et l'ouverture descendent d'autant. */
 main.is-tunnel .float-header, main.is-tunnel .float-header.is-solid { top: calc(34px + 12px); }
 main.is-tunnel .dh { padding-top: calc(14px + 34px); }
+/* Formulaire en tête de la page des pubs (09/12/2026) : sous le bandeau, et l'en-tête de la carte
+   assez haut pour que la barre CITYSTAR flottante ne cache pas le titre. */
+/* La carte commence sous la barre CITYSTAR flottante (bandeau 34 px + barre 52 px + marges), sur ordinateur comme sur téléphone. */
+main.is-tunnel .df2-haut { padding-top: 110px; }
+.df2-haut .fe { margin-top: 0; }
+.df2-haut .fe-entete { min-height: 15rem; }
+/* Téléphone (09/12/2026) : en-tête réduit à une bande, pour que la question « Votre budget ? »
+   et ses trois réponses soient visibles dès l'arrivée, sans faire défiler. */
+@media (max-width: 900px) {
+  .df2-haut .fe-entete { min-height: 0; padding: 1rem 1.2rem .9rem; }
+  .df2-haut .fe-entete h2 { font-size: 1.45rem; }
+  .df2-haut .fe-kicker { font-size: .6rem; }
+  /* La carte commence sous la barre CITYSTAR flottante (bandeau 34 px + barre 52 px + marges). */
+  main.is-tunnel .df2-haut { padding-top: 104px; }
+}
 @media (max-width: 760px) { main.is-tunnel .float-header, main.is-tunnel .float-header.is-solid { top: calc(34px + 8px); } }
 /* Arabe : ni majuscules ni espacement des lettres, qui casseraient les liaisons. Le défilement
    reste de droite à gauche à l'écran, comme pour les autres langues. */
@@ -479,3 +496,24 @@ main.is-tunnel .dh { padding-top: calc(14px + 34px); }
 @media (max-width: 900px) {
   .fv { padding: 1.8rem 8px .8rem; }
 }
+
+/* Calendrier de réservation Google Agenda intégré (18/11/2026). */
+.agenda { padding: clamp(2rem, 5vw, 4rem) 14px; background: var(--paper); }
+.agenda-tete { max-width: 40rem; margin: 0 auto 1.4rem; text-align: center; }
+.agenda-tete h2 { font: 400 clamp(1.9rem, 4vw, 2.8rem)/1.1 "Italiana", serif; color: var(--ink); }
+.agenda-tete p { margin-top: .6rem; font-size: .95rem; line-height: 1.6; color: color-mix(in oklab, var(--ink) 72%, transparent); }
+.agenda-cadre { display: block; width: 100%; max-width: 1100px; height: 720px; margin: 0 auto; border: 0; border-radius: 22px; background: #fff; box-shadow: inset 0 0 0 1px var(--border); }
+.agenda--compact { padding: 1.2rem 0 0; background: transparent; }
+.agenda--compact .agenda-tete { margin-bottom: .8rem; text-align: start; }
+.agenda--compact .agenda-tete h2 { font-size: 1.5rem; }
+.agenda--compact .agenda-cadre { height: 860px; border-radius: 16px; }
+@media (max-width: 640px) { .agenda-cadre { height: 900px; } }
+
+/* Cartes en verre liquide à droite de l'ouverture : ordinateur seulement (18/11/2026). */
+.dh-verres { display: none; }
+@media (min-width: 901px) {
+  .dh-contenu { grid-template-columns: minmax(0, 1fr) 19rem; }
+  .dh-verres { display: grid; align-self: end; }
+  .dh-verres .hero-verre { animation-delay: calc(.3s + var(--i) * 120ms); }
+}
+@media (prefers-reduced-motion: reduce) { .dh-verres .hero-verre { animation: none; } }

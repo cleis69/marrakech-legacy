@@ -6,6 +6,8 @@
 // You can pass additional config via defineConfig({ vite: { ... }, etc... }) if needed.
 import { defineConfig } from "@lovable.dev/vite-tanstack-config";
 
+import { cheminsGuides } from "./src/components/citystar/guides/slugs";
+
 /** Base et pré-rendu pour une publication statique (GitHub Pages) : `PAGES=/chemin/ bun run build`. */
 const basePages = process.env["PAGES"];
 
@@ -117,6 +119,8 @@ const pages = [
   { path: "/ar/villas/a" },
   { path: "/ar/villas/b" },
   { path: "/ar/villas/c" },
+  /* Guides pour acheteurs étrangers, en français et en anglais (18/11/2026). */
+  ...cheminsGuides().map((path) => ({ path })),
 ];
 
 export default defineConfig({

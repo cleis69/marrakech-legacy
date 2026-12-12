@@ -11,6 +11,9 @@ type Proprietes = Record<string, string | null | undefined>;
 /** Libellés des menus HubSpot CITYSTAR, pour l'e-mail et la tâche d'appel. */
 export const LIBELLES: Record<string, Record<string, string>> = {
   citystar_budget: {
+    moins_850k: "moins de 850 k€",
+    "850k_1_2m": "850 k€ à 1,2 M€",
+    plus_1_2m: "plus de 1,2 M€",
     moins_800k: "moins de 800 k€",
     "800k_1m": "800 k€ à 1 M€",
     "1_1_5m": "1 à 1,5 M€",
@@ -84,7 +87,7 @@ const NIVEAUX = {
     titre: "Lead chaud",
     emoji: "🔥",
     delai: "1 h",
-    pourquoi: "Budget d'au moins 800 k€, achat dans les 6 mois, financement fonds propres, mixte ou non précisé",
+    pourquoi: "Budget d'au moins 850 k€, achat dans les 6 mois, financement fonds propres, mixte ou non précisé",
   },
   tiede: {
     titre: "Lead tiède",

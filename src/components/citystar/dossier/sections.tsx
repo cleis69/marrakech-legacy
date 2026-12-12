@@ -14,6 +14,7 @@ import {
   Ruler,
   ShieldCheck,
   Trees,
+  Video,
   Waves,
   ZoomIn,
 } from "lucide-react";
@@ -76,7 +77,9 @@ import { useDevise } from "../currency";
 import { FormulaireDemande } from "../FormulaireDemande";
 import { CLASSE_DEMANDE, CLASSE_SANS_BARRE, ID_DEMANDE } from "../contexte";
 import { useSite } from "../site";
+import { merci } from "../merci";
 import { signaler, signalerWhatsAppGoogleAds } from "../mesure";
+import { LienRendezVous } from "../rendezVous";
 import { PillButton } from "../ui/PillButton";
 import { FormulaireEtapes } from "./FormulaireEtapes";
 import { textesDossier } from "./textes";
@@ -193,9 +196,9 @@ export function LaVilla() {
 }
 
 /** Le formulaire en étapes, juste sous l'ouverture : c'est l'ancre de la page. */
-export function DossierFormulaire() {
+export function DossierFormulaire({ enHaut = false }: { enHaut?: boolean } = {}) {
   return (
-    <section className="df2" aria-label="Formulaire">
+    <section className={enHaut ? "df2 df2-haut" : "df2"} aria-label="Formulaire">
       <FormulaireEtapes id={ID_DEMANDE} classe={CLASSE_DEMANDE} />
     </section>
   );
@@ -204,6 +207,7 @@ export function DossierFormulaire() {
 /** Dernier appel, en bas de page : ramène au formulaire, ou WhatsApp, ou le téléphone. */
 export function DossierAppel() {
   const { langue } = useDevise();
+  const { tunnel } = useSite();
   const demander = useDemanderDossier();
   const t = textesDossier[langue].parcours;
   return (
@@ -218,6 +222,12 @@ export function DossierAppel() {
         <LienWhatsApp className="dap-whatsapp">
           <MessageCircle aria-hidden="true" /> {t.whatsapp}
         </LienWhatsApp>
+        {/* L'appel vidéo reste sur les pages du site, pas sur la page des pubs (20/11/2026). */}
+        {!tunnel && (
+          <LienRendezVous page="dossier_final" className="dap-whatsapp dap-video">
+            <Video aria-hidden="true" /> {merci[langue].video.lien}
+          </LienRendezVous>
+        )}
         <div className="dap-bureau">
           <p>{t.final.question}</p>
           <a href={`tel:${contact.telephone}`}>
@@ -361,7 +371,8 @@ export function DossierDemande({ rang, final = false }: { rang: number; final?: 
 /* ------------------------------------------------------------------ */
 
 export function DossierHero({ titre }: { titre?: readonly [string, string] } = {}) {
-  const { langue, devise, taux } = useDevise();
+  const { langue, devise, taux, t: site } = useDevise();
+  const cartes = site.hero.cartes;
   const t = textesDossier[langue];
   /* Le prix d'entrée, promis par l'annonce (« dès 950 k€ »), visible dès l'arrivée, y compris sur mobile. */
   const depart = prixVilla(typeDepart, devise, taux);
@@ -443,6 +454,8 @@ export function DossierHero({ titre }: { titre?: readonly [string, string] } = {
               <LienWhatsApp className="dh-whatsapp">
                 <MessageCircle aria-hidden="true" /> {t.parcours.whatsapp}
               </LienWhatsApp>
+              {/* Pas d'appel vidéo ici (retiré le 20/11/2026) : sur la page des pubs, il prenait 10 des
+                  61 appuis mobiles en deux jours sans un seul rendez-vous, au détriment du formulaire. */}
             </div>
             {part && (
               <p className="dh-conditions">
@@ -451,6 +464,30 @@ export function DossierHero({ titre }: { titre?: readonly [string, string] } = {
               </p>
             )}
           </div>
+
+          {/* Les trois cartes en verre liquide, à droite, sur ordinateur seulement (remises le
+              18/11/2026 à la demande de l'utilisateur) : plan de paiement, notaire, livraison. */}
+          <ul className="hero-cartes dh-verres" aria-label={site.hero.cartesLabel}>
+            {part && (
+              <li className="hero-verre" style={{ "--i": 0 } as React.CSSProperties}>
+                <span className="hero-verre-titre">{cartes.paiement.titre}</span>
+                <strong>{part}</strong>
+                <span className="hero-verre-texte">{cartes.paiement.texte}</span>
+              </li>
+            )}
+            <li className="hero-verre" style={{ "--i": 1 } as React.CSSProperties}>
+              <span className="hero-verre-titre">{cartes.notaire.titre}</span>
+              <strong>{cartes.notaire.fort}</strong>
+              <span className="hero-verre-texte">{cartes.notaire.texte}</span>
+            </li>
+            <li className="hero-verre" style={{ "--i": 2 } as React.CSSProperties}>
+              <span className="hero-verre-titre">{cartes.livraison.titre}</span>
+              <strong>{formatMois(calendrier.livraison, langue)}</strong>
+              <span className="hero-verre-texte">
+                {cartes.livraison.texte(formatPart(engagements.fondsPropres, langue))}
+              </span>
+            </li>
+          </ul>
         </div>
       </div>
     </section>

@@ -6,7 +6,7 @@ import { PageHeader } from "../PageHeader";
 import { useQuestions } from "../questions";
 import { useSite } from "../site";
 import faqBanniere from "@/assets/citystar/rendus/entree-crepuscule.webp";
-import { DossierAppel } from "../dossier/sections";
+import { DossierAppel, DossierFormulaire } from "../dossier/sections";
 
 export function FaqPage() {
   const { langue, t } = useDevise();
@@ -47,6 +47,7 @@ export function FaqPage() {
           ))}
         </div>
       </section>
+      <DossierFormulaire />
       <DossierAppel />
     </>
   );

@@ -9,6 +9,8 @@ import { useSite } from "../site";
 import { PillButton } from "../ui/PillButton";
 import contactBanniere from "@/assets/citystar/rendus/ext-facade-crepuscule.webp";
 import { DossierFormulaire } from "../dossier/sections";
+import { merci } from "../merci";
+import { AgendaReservation } from "../rendezVous";
 
 export function ContactPage() {
   const { langue, t } = useDevise();
@@ -24,6 +26,8 @@ export function ContactPage() {
       />
       {/* Le formulaire en étapes d'abord (15/11/2026), puis les coordonnées. */}
       <DossierFormulaire />
+      {/* Le calendrier de réservation affiché en entier (18/11/2026). */}
+      <AgendaReservation titre={merci[langue].video.titre} texte={merci[langue].video.texte} />
       <section className="ct section-pad" aria-label={t.pages.contact.kicker}>
         <div className="ct-tiles">
           <a className="ct-tile" href={`tel:${contact.telephone}`}>

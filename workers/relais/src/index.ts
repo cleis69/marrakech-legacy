@@ -27,6 +27,10 @@ interface Env {
   ALERTE_EMAIL: string;
   HUBSPOT_JETON?: string;
   BREVO_CLE?: string;
+  /** Leads hors budget du site, en attente d'être copiés dans le fichier Excel du Mac. */
+  HORS_BUDGET?: KVNamespace;
+  /** Clé que le script du Mac présente pour lire et effacer ces leads. */
+  HORS_BUDGET_CLE?: string;
 }
 
 type Champ = { name: string; value: string };
@@ -47,8 +51,17 @@ const CANAUX_PUB = ["meta_ads", "google_ads", "linkedin_ads", "snapchat_ads"];
 
 const LANGUES = ["fr", "en", "es", "it", "nl", "no"];
 
+/**
+ * Budgets sous le prix d'entrée (950 000 €). Décision de l'utilisateur le 09/12/2026 : à partir de
+ * ce jour, la demande d'un tel lead venue du site ne part ni dans HubSpot ni dans la séquence e-mail
+ * Brevo. Elle est gardée ici (30 jours au plus) jusqu'à ce que le script du Mac de l'utilisateur la
+ * copie dans « Leads hors budget CITYSTAR.xlsx » puis l'efface (`/api/hors-budget`).
+ */
+const BUDGETS_HORS_BUDGET = ["moins_850k", "moins_800k"];
+
 export default {
   async fetch(request: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
+    if (new URL(request.url).pathname === "/api/hors-budget") return horsBudget(request, env);
     if (new URL(request.url).pathname !== "/api/demande") {
       return new Response("Introuvable", { status: 404 });
     }
@@ -63,6 +76,28 @@ export default {
     }
     const champs = Array.isArray(corps.fields) ? corps.fields : [];
     const valeur = (nom: string) => champs.find((champ) => champ.name === nom)?.value?.trim();
+    if (BUDGETS_HORS_BUDGET.includes(valeur("citystar_budget") ?? "") && env.HORS_BUDGET) {
+      if (!valeur("phone") && !valeur("email")) {
+        return new Response(JSON.stringify({ message: "Téléphone manquant" }), { status: 400 });
+      }
+      const lead = {
+        recu: new Date().toISOString(),
+        page: typeof corps.context?.["pageUri"] === "string" ? corps.context["pageUri"] : "",
+        champs: Object.fromEntries(champs.filter((c) => c.value?.trim()).map((c) => [c.name, c.value.trim()])),
+      };
+      try {
+        await env.HORS_BUDGET.put(`lead:${lead.recu}:${crypto.randomUUID()}`, JSON.stringify(lead), {
+          expirationTtl: 30 * 24 * 60 * 60,
+        });
+        return new Response(JSON.stringify({ ok: true }), {
+          status: 200,
+          headers: { "Content-Type": "application/json" },
+        });
+      } catch (erreur) {
+        /* Rien n'est perdu : la demande suit le chemin ordinaire, et le script du Mac la retire de HubSpot. */
+        console.error("Lead hors budget non gardé :", erreur);
+      }
+    }
     const email = valeur("email");
     /* Depuis le 12/11/2026, seul le téléphone est obligatoire sur le site. Le formulaire HubSpot ne
        crée pas de contact sans e-mail : la demande est alors enregistrée par l'API des contacts. */
@@ -256,7 +291,7 @@ async function leadsPublicitaires(env: Env) {
 
 /**
  * Score du lead (`citystar_score`), d'après les règles du commercial :
- * - chaud : budget d'au moins 800 k€, achat dans les 6 mois, fonds propres, mixte ou financement
+ * - chaud : budget d'au moins 850 k€, achat dans les 6 mois, fonds propres, mixte ou financement
  *   non renseigné → appel sous 1 h ;
  * - tiède : bon budget mais délai long, ou financement « crédit » / « pas encore connu » → appel
  *   sous 24 h et séquence ;
@@ -269,14 +304,19 @@ export type Score = "chaud" | "tiede" | "froid" | "a_qualifier";
 
 type Proprietes = Record<string, string | null | undefined>;
 
-const BUDGET_SUFFISANT = ["800k_1m", "1_1_5m", "plus_1_5m"];
+/**
+ * Tranches du 26/11/2026 : moins de 850 k€, 850 k€ à 1,2 M€, plus de 1,2 M€ (prix d'entrée 950 000 €).
+ * Les anciennes tranches restent lues tant que l'ancien formulaire Meta tourne.
+ */
+const BUDGET_SUFFISANT = ["850k_1_2m", "plus_1_2m", "800k_1m", "1_1_5m", "plus_1_5m"];
+const BUDGET_INSUFFISANT = ["moins_850k", "moins_800k"];
 const DELAI_COURT = ["3_mois", "3_6_mois"];
 const FINANCEMENT_OK = ["fonds_propres", "mixte", ""];
 
 export function score(p: Proprietes): Score {
   const budget = p["citystar_budget"] ?? "";
   const horizon = p["citystar_horizon"] ?? "";
-  if (budget === "moins_800k" || horizon === "plus_tard") return "froid";
+  if (BUDGET_INSUFFISANT.includes(budget) || horizon === "plus_tard") return "froid";
   const budgetOk = BUDGET_SUFFISANT.includes(budget);
   const financement = p["citystar_financement"] ?? "";
   if (budgetOk && DELAI_COURT.includes(horizon) && FINANCEMENT_OK.includes(financement)) {
@@ -326,10 +366,9 @@ function nombre(brut: string) {
 
 /** Tranche de budget du formulaire (`citystar_budget`) pour un montant en euros. */
 export function tranche(euros: number) {
-  if (euros < 800_000) return "moins_800k";
-  if (euros < 1_000_000) return "800k_1m";
-  if (euros <= 1_500_000) return "1_1_5m";
-  return "plus_1_5m";
+  if (euros < 850_000) return "moins_850k";
+  if (euros <= 1_200_000) return "850k_1_2m";
+  return "plus_1_2m";
 }
 
 /** Unités de chaque devise pour 1 € : open.er-api.com, gratuit et sans clé, mis à jour chaque jour. */
@@ -463,7 +502,10 @@ async function prevenir(env: Env, id: string, p: Proprietes, s: Score) {
  * quand ceux-ci sont vides. Un code inconnu est ignoré, sinon HubSpot refuserait toute la mise à jour.
  */
 const REPONSES_PUB = {
-  meta_budget: { champ: "citystar_budget", codes: ["moins_800k", "800k_1m", "1_1_5m", "plus_1_5m"] },
+  meta_budget: {
+    champ: "citystar_budget",
+    codes: ["moins_850k", "850k_1_2m", "plus_1_2m", "moins_800k", "800k_1m", "1_1_5m", "plus_1_5m"],
+  },
   meta_horizon: { champ: "citystar_horizon", codes: ["3_mois", "3_6_mois", "6_12_mois"] },
   meta_financement: { champ: "citystar_financement", codes: ["fonds_propres", "mixte", "credit", "inconnu"] },
 };
@@ -517,4 +559,40 @@ async function hubspot(env: Env, methode: string, chemin: string, corps: unknown
   if (reponse.ok) return reponse;
   console.error(`HubSpot ${methode} ${chemin} ${reponse.status} : ${await reponse.text()}`);
   return null;
+}
+
+/**
+ * GET : les leads hors budget en attente. POST { cles: [...] } : les efface une fois copiés.
+ * Réservé au script du Mac de l'utilisateur (en-tête Authorization: Bearer HORS_BUDGET_CLE).
+ */
+async function horsBudget(request: Request, env: Env): Promise<Response> {
+  const json = (corps: unknown, status = 200) =>
+    new Response(JSON.stringify(corps), { status, headers: { "Content-Type": "application/json" } });
+  const cle = env.HORS_BUDGET_CLE;
+  if (!cle || !env.HORS_BUDGET || request.headers.get("Authorization") !== `Bearer ${cle}`) {
+    return new Response("Introuvable", { status: 404 });
+  }
+  if (request.method === "GET") {
+    const leads: { cle: string; lead: unknown }[] = [];
+    let curseur: string | null = null;
+    do {
+      const page: KVNamespaceListResult<unknown, string> = await env.HORS_BUDGET.list({
+        prefix: "lead:",
+        cursor: curseur,
+      });
+      for (const { name } of page.keys) {
+        const valeur = await env.HORS_BUDGET.get(name);
+        if (valeur) leads.push({ cle: name, lead: JSON.parse(valeur) });
+      }
+      curseur = page.list_complete ? null : page.cursor;
+    } while (curseur);
+    return json({ leads });
+  }
+  if (request.method === "POST") {
+    const { cles } = (await request.json().catch(() => ({}))) as { cles?: unknown };
+    const liste = Array.isArray(cles) ? cles.filter((c): c is string => typeof c === "string" && c.startsWith("lead:")) : [];
+    await Promise.all(liste.map((c) => env.HORS_BUDGET!.delete(c)));
+    return json({ effaces: liste.length });
+  }
+  return new Response(null, { status: 405, headers: { Allow: "GET, POST" } });
 }

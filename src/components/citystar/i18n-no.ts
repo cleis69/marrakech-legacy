@@ -862,10 +862,9 @@ export const no: Textes = {
       budget: {
         titre: "Budsjett",
         choix: [
-          "Under 800 000 €",
-          "800 000 € til 1 mill. €",
-          "1 til 1,5 mill. €",
-          "Over 1,5 mill. €",
+          "Under 850 000 €",
+          "850 000 € til 1,2 mill. €",
+          "Over 1,2 mill. €",
         ],
       },
     },

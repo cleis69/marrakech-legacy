@@ -54,6 +54,8 @@ import { Route as EsGraciasRouteImport } from './routes/es.gracias'
 import { Route as EsInvestirRouteImport } from './routes/es.investir'
 import { Route as EsPrivacidadRouteImport } from './routes/es.privacidad'
 import { Route as EsVillaDeLujoMarrakechRouteImport } from './routes/es.villa-de-lujo-marrakech'
+import { Route as GuidesIndexRouteImport } from './routes/guides.index'
+import { Route as GuidesSlugRouteImport } from './routes/guides.$slug'
 import { Route as ItIndexRouteImport } from './routes/it.index'
 import { Route as ItAreaProprietariRouteImport } from './routes/it.area-proprietari'
 import { Route as ItContactRouteImport } from './routes/it.contact'
@@ -91,6 +93,8 @@ import { Route as VillasIndexRouteImport } from './routes/villas.index'
 import { Route as VillasTypeRouteImport } from './routes/villas.$type'
 import { Route as ArVillasIndexRouteImport } from './routes/ar.villas.index'
 import { Route as ArVillasTypeRouteImport } from './routes/ar.villas.$type'
+import { Route as EnGuidesIndexRouteImport } from './routes/en.guides.index'
+import { Route as EnGuidesSlugRouteImport } from './routes/en.guides.$slug'
 import { Route as EnVillasIndexRouteImport } from './routes/en.villas.index'
 import { Route as EnVillasTypeRouteImport } from './routes/en.villas.$type'
 import { Route as EsVillasIndexRouteImport } from './routes/es.villas.index'
@@ -327,6 +331,16 @@ const EsVillaDeLujoMarrakechRoute = EsVillaDeLujoMarrakechRouteImport.update({
   path: '/es/villa-de-lujo-marrakech',
   getParentRoute: () => rootRouteImport,
 } as any)
+const GuidesIndexRoute = GuidesIndexRouteImport.update({
+  id: '/guides/',
+  path: '/guides/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GuidesSlugRoute = GuidesSlugRouteImport.update({
+  id: '/guides/$slug',
+  path: '/guides/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ItIndexRoute = ItIndexRouteImport.update({
   id: '/it/',
   path: '/it/',
@@ -512,6 +526,16 @@ const ArVillasTypeRoute = ArVillasTypeRouteImport.update({
   path: '/ar/villas/$type',
   getParentRoute: () => rootRouteImport,
 } as any)
+const EnGuidesIndexRoute = EnGuidesIndexRouteImport.update({
+  id: '/en/guides/',
+  path: '/en/guides/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EnGuidesSlugRoute = EnGuidesSlugRouteImport.update({
+  id: '/en/guides/$slug',
+  path: '/en/guides/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const EnVillasIndexRoute = EnVillasIndexRouteImport.update({
   id: '/en/villas/',
   path: '/en/villas/',
@@ -606,6 +630,7 @@ export interface FileRoutesByFullPath {
   '/es/investir': typeof EsInvestirRoute
   '/es/privacidad': typeof EsPrivacidadRoute
   '/es/villa-de-lujo-marrakech': typeof EsVillaDeLujoMarrakechRoute
+  '/guides/$slug': typeof GuidesSlugRoute
   '/it/area-proprietari': typeof ItAreaProprietariRoute
   '/it/contact': typeof ItContactRoute
   '/it/dossier': typeof ItDossierRoute
@@ -640,17 +665,20 @@ export interface FileRoutesByFullPath {
   '/ar/': typeof ArIndexRoute
   '/en/': typeof EnIndexRoute
   '/es/': typeof EsIndexRoute
+  '/guides/': typeof GuidesIndexRoute
   '/it/': typeof ItIndexRoute
   '/nl/': typeof NlIndexRoute
   '/no/': typeof NoIndexRoute
   '/villas/': typeof VillasIndexRoute
   '/ar/villas/$type': typeof ArVillasTypeRoute
+  '/en/guides/$slug': typeof EnGuidesSlugRoute
   '/en/villas/$type': typeof EnVillasTypeRoute
   '/es/villas/$type': typeof EsVillasTypeRoute
   '/it/villas/$type': typeof ItVillasTypeRoute
   '/nl/villas/$type': typeof NlVillasTypeRoute
   '/no/villas/$type': typeof NoVillasTypeRoute
   '/ar/villas/': typeof ArVillasIndexRoute
+  '/en/guides/': typeof EnGuidesIndexRoute
   '/en/villas/': typeof EnVillasIndexRoute
   '/es/villas/': typeof EsVillasIndexRoute
   '/it/villas/': typeof ItVillasIndexRoute
@@ -700,6 +728,7 @@ export interface FileRoutesByTo {
   '/es/investir': typeof EsInvestirRoute
   '/es/privacidad': typeof EsPrivacidadRoute
   '/es/villa-de-lujo-marrakech': typeof EsVillaDeLujoMarrakechRoute
+  '/guides/$slug': typeof GuidesSlugRoute
   '/it/area-proprietari': typeof ItAreaProprietariRoute
   '/it/contact': typeof ItContactRoute
   '/it/dossier': typeof ItDossierRoute
@@ -734,17 +763,20 @@ export interface FileRoutesByTo {
   '/ar': typeof ArIndexRoute
   '/en': typeof EnIndexRoute
   '/es': typeof EsIndexRoute
+  '/guides': typeof GuidesIndexRoute
   '/it': typeof ItIndexRoute
   '/nl': typeof NlIndexRoute
   '/no': typeof NoIndexRoute
   '/villas': typeof VillasIndexRoute
   '/ar/villas/$type': typeof ArVillasTypeRoute
+  '/en/guides/$slug': typeof EnGuidesSlugRoute
   '/en/villas/$type': typeof EnVillasTypeRoute
   '/es/villas/$type': typeof EsVillasTypeRoute
   '/it/villas/$type': typeof ItVillasTypeRoute
   '/nl/villas/$type': typeof NlVillasTypeRoute
   '/no/villas/$type': typeof NoVillasTypeRoute
   '/ar/villas': typeof ArVillasIndexRoute
+  '/en/guides': typeof EnGuidesIndexRoute
   '/en/villas': typeof EnVillasIndexRoute
   '/es/villas': typeof EsVillasIndexRoute
   '/it/villas': typeof ItVillasIndexRoute
@@ -795,6 +827,7 @@ export interface FileRoutesById {
   '/es/investir': typeof EsInvestirRoute
   '/es/privacidad': typeof EsPrivacidadRoute
   '/es/villa-de-lujo-marrakech': typeof EsVillaDeLujoMarrakechRoute
+  '/guides/$slug': typeof GuidesSlugRoute
   '/it/area-proprietari': typeof ItAreaProprietariRoute
   '/it/contact': typeof ItContactRoute
   '/it/dossier': typeof ItDossierRoute
@@ -829,17 +862,20 @@ export interface FileRoutesById {
   '/ar/': typeof ArIndexRoute
   '/en/': typeof EnIndexRoute
   '/es/': typeof EsIndexRoute
+  '/guides/': typeof GuidesIndexRoute
   '/it/': typeof ItIndexRoute
   '/nl/': typeof NlIndexRoute
   '/no/': typeof NoIndexRoute
   '/villas/': typeof VillasIndexRoute
   '/ar/villas/$type': typeof ArVillasTypeRoute
+  '/en/guides/$slug': typeof EnGuidesSlugRoute
   '/en/villas/$type': typeof EnVillasTypeRoute
   '/es/villas/$type': typeof EsVillasTypeRoute
   '/it/villas/$type': typeof ItVillasTypeRoute
   '/nl/villas/$type': typeof NlVillasTypeRoute
   '/no/villas/$type': typeof NoVillasTypeRoute
   '/ar/villas/': typeof ArVillasIndexRoute
+  '/en/guides/': typeof EnGuidesIndexRoute
   '/en/villas/': typeof EnVillasIndexRoute
   '/es/villas/': typeof EsVillasIndexRoute
   '/it/villas/': typeof ItVillasIndexRoute
@@ -891,6 +927,7 @@ export interface FileRouteTypes {
     | '/es/investir'
     | '/es/privacidad'
     | '/es/villa-de-lujo-marrakech'
+    | '/guides/$slug'
     | '/it/area-proprietari'
     | '/it/contact'
     | '/it/dossier'
@@ -925,17 +962,20 @@ export interface FileRouteTypes {
     | '/ar/'
     | '/en/'
     | '/es/'
+    | '/guides/'
     | '/it/'
     | '/nl/'
     | '/no/'
     | '/villas/'
     | '/ar/villas/$type'
+    | '/en/guides/$slug'
     | '/en/villas/$type'
     | '/es/villas/$type'
     | '/it/villas/$type'
     | '/nl/villas/$type'
     | '/no/villas/$type'
     | '/ar/villas/'
+    | '/en/guides/'
     | '/en/villas/'
     | '/es/villas/'
     | '/it/villas/'
@@ -985,6 +1025,7 @@ export interface FileRouteTypes {
     | '/es/investir'
     | '/es/privacidad'
     | '/es/villa-de-lujo-marrakech'
+    | '/guides/$slug'
     | '/it/area-proprietari'
     | '/it/contact'
     | '/it/dossier'
@@ -1019,17 +1060,20 @@ export interface FileRouteTypes {
     | '/ar'
     | '/en'
     | '/es'
+    | '/guides'
     | '/it'
     | '/nl'
     | '/no'
     | '/villas'
     | '/ar/villas/$type'
+    | '/en/guides/$slug'
     | '/en/villas/$type'
     | '/es/villas/$type'
     | '/it/villas/$type'
     | '/nl/villas/$type'
     | '/no/villas/$type'
     | '/ar/villas'
+    | '/en/guides'
     | '/en/villas'
     | '/es/villas'
     | '/it/villas'
@@ -1079,6 +1123,7 @@ export interface FileRouteTypes {
     | '/es/investir'
     | '/es/privacidad'
     | '/es/villa-de-lujo-marrakech'
+    | '/guides/$slug'
     | '/it/area-proprietari'
     | '/it/contact'
     | '/it/dossier'
@@ -1113,17 +1158,20 @@ export interface FileRouteTypes {
     | '/ar/'
     | '/en/'
     | '/es/'
+    | '/guides/'
     | '/it/'
     | '/nl/'
     | '/no/'
     | '/villas/'
     | '/ar/villas/$type'
+    | '/en/guides/$slug'
     | '/en/villas/$type'
     | '/es/villas/$type'
     | '/it/villas/$type'
     | '/nl/villas/$type'
     | '/no/villas/$type'
     | '/ar/villas/'
+    | '/en/guides/'
     | '/en/villas/'
     | '/es/villas/'
     | '/it/villas/'
@@ -1174,6 +1222,7 @@ export interface RootRouteChildren {
   EsInvestirRoute: typeof EsInvestirRoute
   EsPrivacidadRoute: typeof EsPrivacidadRoute
   EsVillaDeLujoMarrakechRoute: typeof EsVillaDeLujoMarrakechRoute
+  GuidesSlugRoute: typeof GuidesSlugRoute
   ItAreaProprietariRoute: typeof ItAreaProprietariRoute
   ItContactRoute: typeof ItContactRoute
   ItDossierRoute: typeof ItDossierRoute
@@ -1208,17 +1257,20 @@ export interface RootRouteChildren {
   ArIndexRoute: typeof ArIndexRoute
   EnIndexRoute: typeof EnIndexRoute
   EsIndexRoute: typeof EsIndexRoute
+  GuidesIndexRoute: typeof GuidesIndexRoute
   ItIndexRoute: typeof ItIndexRoute
   NlIndexRoute: typeof NlIndexRoute
   NoIndexRoute: typeof NoIndexRoute
   VillasIndexRoute: typeof VillasIndexRoute
   ArVillasTypeRoute: typeof ArVillasTypeRoute
+  EnGuidesSlugRoute: typeof EnGuidesSlugRoute
   EnVillasTypeRoute: typeof EnVillasTypeRoute
   EsVillasTypeRoute: typeof EsVillasTypeRoute
   ItVillasTypeRoute: typeof ItVillasTypeRoute
   NlVillasTypeRoute: typeof NlVillasTypeRoute
   NoVillasTypeRoute: typeof NoVillasTypeRoute
   ArVillasIndexRoute: typeof ArVillasIndexRoute
+  EnGuidesIndexRoute: typeof EnGuidesIndexRoute
   EnVillasIndexRoute: typeof EnVillasIndexRoute
   EsVillasIndexRoute: typeof EsVillasIndexRoute
   ItVillasIndexRoute: typeof ItVillasIndexRoute
@@ -1543,6 +1595,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof EsVillaDeLujoMarrakechRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/guides/': {
+      id: '/guides/'
+      path: '/guides'
+      fullPath: '/guides/'
+      preLoaderRoute: typeof GuidesIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/guides/$slug': {
+      id: '/guides/$slug'
+      path: '/guides/$slug'
+      fullPath: '/guides/$slug'
+      preLoaderRoute: typeof GuidesSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/it/': {
       id: '/it/'
       path: '/it'
@@ -1802,6 +1868,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ArVillasTypeRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/en/guides/': {
+      id: '/en/guides/'
+      path: '/en/guides'
+      fullPath: '/en/guides/'
+      preLoaderRoute: typeof EnGuidesIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/en/guides/$slug': {
+      id: '/en/guides/$slug'
+      path: '/en/guides/$slug'
+      fullPath: '/en/guides/$slug'
+      preLoaderRoute: typeof EnGuidesSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/en/villas/': {
       id: '/en/villas/'
       path: '/en/villas'
@@ -1918,6 +1998,7 @@ const rootRouteChildren: RootRouteChildren = {
   EsInvestirRoute: EsInvestirRoute,
   EsPrivacidadRoute: EsPrivacidadRoute,
   EsVillaDeLujoMarrakechRoute: EsVillaDeLujoMarrakechRoute,
+  GuidesSlugRoute: GuidesSlugRoute,
   ItAreaProprietariRoute: ItAreaProprietariRoute,
   ItContactRoute: ItContactRoute,
   ItDossierRoute: ItDossierRoute,
@@ -1952,17 +2033,20 @@ const rootRouteChildren: RootRouteChildren = {
   ArIndexRoute: ArIndexRoute,
   EnIndexRoute: EnIndexRoute,
   EsIndexRoute: EsIndexRoute,
+  GuidesIndexRoute: GuidesIndexRoute,
   ItIndexRoute: ItIndexRoute,
   NlIndexRoute: NlIndexRoute,
   NoIndexRoute: NoIndexRoute,
   VillasIndexRoute: VillasIndexRoute,
   ArVillasTypeRoute: ArVillasTypeRoute,
+  EnGuidesSlugRoute: EnGuidesSlugRoute,
   EnVillasTypeRoute: EnVillasTypeRoute,
   EsVillasTypeRoute: EsVillasTypeRoute,
   ItVillasTypeRoute: ItVillasTypeRoute,
   NlVillasTypeRoute: NlVillasTypeRoute,
   NoVillasTypeRoute: NoVillasTypeRoute,
   ArVillasIndexRoute: ArVillasIndexRoute,
+  EnGuidesIndexRoute: EnGuidesIndexRoute,
   EnVillasIndexRoute: EnVillasIndexRoute,
   EsVillasIndexRoute: EsVillasIndexRoute,
   ItVillasIndexRoute: ItVillasIndexRoute,

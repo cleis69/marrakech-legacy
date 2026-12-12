@@ -26,6 +26,9 @@
 @import "./styles/closing.css";
 @import "./styles/espace.css";
 @import "./styles/dossier.css";
+@import "./styles/chantier.css";
+@import "./styles/guides.css";
+@import "./styles/accents.css";
 @import "./styles/rtl.css";
 
 @custom-variant dark (&:is(.dark *));

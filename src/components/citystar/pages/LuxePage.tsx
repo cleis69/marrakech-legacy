@@ -1,4 +1,5 @@
 import { useDevise } from "../currency";
+import { DossierFormulaire } from "../dossier/sections";
 import { FinalCta } from "../FinalCta";
 import { ChiffresCles } from "../ChiffresCles";
 import { Marquee } from "../Marquee";
@@ -32,6 +33,7 @@ export function LuxePage() {
       </section>
       <VillasSection onCursorEnter={onCursorEnter} onCursorLeave={onCursorLeave} sansEntete />
       <Marquee />
+      <DossierFormulaire />
       <FinalCta />
     </>
   );

@@ -11,8 +11,6 @@ import {
 import { useInView } from "motion/react";
 import { useRef } from "react";
 
-import revLogo from "@/assets/credits/rev.svg";
-import ultravisionLogo from "@/assets/credits/ultravision.svg";
 
 import { contact, gaucheADroite } from "@/config/citystar";
 
@@ -150,6 +148,12 @@ export function SiteFooter() {
             </Lien>
           ))}
           <Lien vers={chemin(langue, t.pied.theme[1])}>{t.pied.theme[0]}</Lien>
+          {/* Guides pour acheteurs étrangers (18/11/2026) : en français et en anglais seulement. */}
+          {(langue === "fr" || langue === "en") && (
+            <Lien vers={chemin(langue, "guides")}>
+              {langue === "fr" ? "Guides acheteurs" : "Buyer guides"}
+            </Lien>
+          )}
           <button type="button" onClick={() => ouvrirContactAvec(t.header.brochureDemande)}>
             {t.pied.brochure}
             <small>{t.header.surDemande}</small>
@@ -178,16 +182,6 @@ export function SiteFooter() {
           <span>{t.pied.projet}</span>
           <a href="https://bivetygroup.co.uk" target="_blank" rel="noopener">
             Bivety Group
-          </a>
-        </p>
-        <p className="ft-credits-site">
-          <span>{t.pied.realise}</span>
-          <a href="https://ultravisionagency.com" target="_blank" rel="noopener">
-            <img src={ultravisionLogo} alt="Ultravision Agency" width="66" height="26" loading="lazy" decoding="async" />
-          </a>
-          <span aria-hidden="true">&amp;</span>
-          <a href="https://realestatevision360.com" target="_blank" rel="noopener">
-            <img src={revLogo} alt="REV — Real Estate Vision" width="64" height="26" loading="lazy" decoding="async" />
           </a>
         </p>
       </div>

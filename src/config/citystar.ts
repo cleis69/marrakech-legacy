@@ -345,6 +345,14 @@ export const contact = {
   telephoneAffiche: "+212 6 30 37 39 61",
   whatsapp: "212630373961",
   email: "contact@citystarproperties.com",
+  /**
+   * Page de prise de rendez-vous Google Agenda (appel vidéo de 30 min), proposée à côté de la
+   * brochure (18/11/2026). Vide : l’option « Réserver un appel vidéo » ne s’affiche nulle part.
+   */
+  // Planning « Appel vidéo avec un consultant CITYSTAR » (contact@citystarproperties.com), créé le 18/11/2026 :
+  // 30 min, Google Meet, tous les jours de 8 h à 22 h (heure de Casablanca), téléphone obligatoire.
+  rendezVous:
+    "https://calendar.google.com/calendar/appointments/schedules/AcZssZ3lV9DpwNOYd0HC6yN6_mCHX7ydsmBc7a5uiSbkIVFEQPxPIqdePlXGGk_m5tMgdP-qkOx6NKLt" as string,
   // Adresse du domaine, telle qu'elle figure sur la fiche Google et les réseaux.
   adresse: { rue: "Route de Fès km 11", ville: "Marrakech", codePostal: "40000", pays: "MA" },
   reseaux: {

@@ -1,5 +1,5 @@
 import { AnimatePresence, motion } from "motion/react";
-import { ChevronDown, FileText, KeyRound, MessageCircle, X } from "lucide-react";
+import { CalendarDays, ChevronDown, FileText, KeyRound, MessageCircle, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 
 import { type Langue, LANGUES, contact } from "@/config/citystar";
@@ -13,6 +13,9 @@ import { retenirChoixLangue } from "./langueAppareil";
 import { chemin, cheminEspace, Lien, memePage } from "./liens";
 import { CLASSE_DEMANDE, CLASSE_SANS_BARRE } from "./contexte";
 import { useModal } from "./useModal";
+import { merci } from "./merci";
+import { signaler, signalerWhatsAppGoogleAds } from "./mesure";
+import { rendezVousActif } from "./rendezVous";
 
 type Props = {
   scrolled: boolean;
@@ -228,6 +231,59 @@ function BarreTunnel({ onContact, libelle }: { onContact: () => void; libelle: s
   );
 }
 
+/**
+ * Barre flottante des pages du site, hors page d'atterrissage (18/11/2026, sur le modèle demandé
+ * par l'utilisateur) : « Réserver un appel » mène au calendrier de la page Contact (ou y défile s'il
+ * est déjà dans la page), et WhatsApp. Elle paraît après l'ouverture, sur mobile comme sur ordinateur.
+ */
+function Dock() {
+  const { langue } = useDevise();
+  const [visible, setVisible] = useState(false);
+  useEffect(() => {
+    const verifier = () => setVisible(window.scrollY > window.innerHeight * 0.6);
+    verifier();
+    window.addEventListener("scroll", verifier, { passive: true });
+    return () => window.removeEventListener("scroll", verifier);
+  }, []);
+  const agenda = rendezVousActif();
+  const whatsapp = `https://wa.me/${contact.whatsapp}?text=${encodeURIComponent(textesDossier[langue].parcours.messageWhatsapp)}`;
+  return (
+    <div className={`dock${visible ? " is-visible" : ""}`} aria-hidden={!visible}>
+      {agenda && (
+        <a
+          className="dock-rdv"
+          href={`${chemin(langue, "contact")}#agenda`}
+          tabIndex={visible ? 0 : -1}
+          onClick={(event) => {
+            signaler("rendezvous_clic", { page: "barre" });
+            const cible = document.getElementById("agenda");
+            if (!cible) return;
+            event.preventDefault();
+            cible.scrollIntoView({ behavior: "smooth", block: "start" });
+          }}
+        >
+          <CalendarDays aria-hidden="true" />
+          {merci[langue].video.court}
+        </a>
+      )}
+      <a
+        className="dock-whatsapp"
+        href={whatsapp}
+        target="_blank"
+        rel="noopener"
+        tabIndex={visible ? 0 : -1}
+        onClick={() => {
+          signaler("whatsapp_clic", { page: "barre" });
+          signalerWhatsAppGoogleAds();
+        }}
+      >
+        <MessageCircle aria-hidden="true" />
+        WhatsApp
+      </a>
+    </div>
+  );
+}
+
 export function SiteHeader({
   scrolled,
   menuOpen,
@@ -305,8 +361,8 @@ export function SiteHeader({
         </div>
       </header>
 
-      {/* Sur mobile, une seule action en bas de l'écran (15/11/2026) : les cinq onglets perdaient le visiteur. */}
-      <BarreTunnel onContact={onContact} libelle={t.villas.brochure} />
+      {/* Hors page d'atterrissage (18/11/2026) : la barre « Réserver un appel » et WhatsApp. */}
+      <Dock />
 
       <AnimatePresence>
         {menuOpen && (

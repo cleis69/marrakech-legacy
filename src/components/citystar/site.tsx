@@ -4,13 +4,12 @@ import { useEffect, useMemo, useState } from "react";
 import type { Langue } from "@/config/citystar";
 
 import { useApparitions } from "./apparitions";
-import { ContactPanel } from "./ContactPanel";
 import { CLASSE_DEMANDE, ID_DEMANDE, SiteContext, type SiteState, useSite } from "./contexte";
 import { DeviseProvider } from "./currency";
 import { type Selection, prefersReducedMotion } from "./data";
 import { BulleWhatsApp } from "./dossier/sections";
 import { langueABasculer } from "./langueAppareil";
-import { memePage } from "./adresses";
+import { chemin, memePage } from "./adresses";
 import { PlanModal } from "./PlanModal";
 import { retenirProvenance } from "./provenance";
 import { SiteFooter } from "./SiteFooter";
@@ -68,7 +67,6 @@ export function SiteChrome({
   const [scrolled, setScrolled] = useState(false);
   const [planOpen, setPlanOpen] = useState<string | null>(null);
   const [tourOpen, setTourOpen] = useState(false);
-  const [contactOpen, setContactOpen] = useState(false);
   const [selection, setSelection] = useState<Selection | null>(null);
   /* Position du curseur en valeurs de mouvement : aucun re-rendu à chaque mousemove. */
   const cursorX = useMotionValue(-100);
@@ -108,15 +106,15 @@ export function SiteChrome({
       onCursorLeave: () => setCursorLabel(""),
       ouvrirContact: () => {
         setSelection(null);
-        /* Une page qui porte le formulaire en étapes y ramène ; sinon, le panneau s'ouvre. */
+        /* Le formulaire en étapes de la page, sinon celui de l'accueil (12/12/2026 : plus de panneau latéral). */
         if (tunnel || document.querySelector(`.${CLASSE_DEMANDE}`)) allerAuFormulaire();
-        else setContactOpen(true);
+        else window.location.assign(`${chemin(langue)}#${ID_DEMANDE}`);
       },
       /* Les outils ouvrent le formulaire avec leurs réponses ; rien n'est envoyé sans validation du visiteur. */
       ouvrirContactAvec: (reponses: Selection) => {
         setSelection(reponses);
         if (tunnel || document.querySelector(`.${CLASSE_DEMANDE}`)) allerAuFormulaire();
-        else setContactOpen(true);
+        else window.location.assign(`${chemin(langue)}#${ID_DEMANDE}`);
       },
       ouvrirPlan: (src: string) => setPlanOpen(src),
       ouvrirVisite: () => setTourOpen(true),
@@ -157,18 +155,14 @@ export function SiteChrome({
             {children}
 
             <SiteFooter />
-            <BulleWhatsApp />
+            {/* Hors page d'atterrissage, WhatsApp est dans la barre flottante. */}
+            {tunnel && <BulleWhatsApp />}
 
             <AnimatePresence>
               {planOpen && <PlanModal src={planOpen} onClose={() => setPlanOpen(null)} />}
             </AnimatePresence>
             <AnimatePresence>
               {tourOpen && <TourModal onClose={() => setTourOpen(false)} />}
-            </AnimatePresence>
-            <AnimatePresence>
-              {contactOpen && (
-                <ContactPanel selection={selection} onClose={() => setContactOpen(false)} />
-              )}
             </AnimatePresence>
           </main>
         </SiteContext.Provider>

@@ -1,10 +1,11 @@
+import { BandeauPhotos, GarantiesNumerotees } from "../Accents";
 import { CalendrierSection } from "../CalendrierSection";
+import { ChantierSection } from "../ChantierSection";
 import { LocationSection } from "../LocationSection";
 import {
   DossierAppel,
   DossierFormulaire,
   DossierHero,
-  Garanties,
   LaVilla,
 } from "../dossier/sections";
 import { programme } from "@/config/citystar";
@@ -31,8 +32,11 @@ export function HomePage() {
       <VillasSection onCursorEnter={onCursorEnter} onCursorLeave={onCursorLeave} />
       <LaVilla />
       <DossierFormulaire />
-      <Garanties />
+      {/* Garanties en cartes numérotées sur photo, puis le bandeau de photos (18/11/2026). */}
+      <GarantiesNumerotees />
+      <BandeauPhotos />
       <CalendrierSection />
+      <ChantierSection />
       <QuestionsSection />
       <TourSection onOpenTour={ouvrirVisite} />
       <DossierAppel />

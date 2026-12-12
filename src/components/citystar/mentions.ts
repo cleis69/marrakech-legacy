@@ -54,10 +54,6 @@ export const mentions: Record<Langue, TexteConfidentialite> = {
         blocs: [hebergeur],
       },
       {
-        titre: "Conception et réalisation",
-        blocs: ["Ultravision (ultravisionagency.com)."],
-      },
-      {
         titre: "Informations sur le programme",
         blocs: [
           "Les vues 3D, photos et plans présentés sont des images d'illustration, non contractuelles. Les surfaces, prestations, prix et dates sont donnés à titre indicatif et peuvent évoluer. Seuls les actes signés chez le notaire engagent la société.",
@@ -116,10 +112,6 @@ export const mentions: Record<Langue, TexteConfidentialite> = {
       {
         titre: "Hosting",
         blocs: ["Cloudflare, Inc., 101 Townsend Street, San Francisco, CA 94107, United States (cloudflare.com)"],
-      },
-      {
-        titre: "Design and development",
-        blocs: ["Ultravision (ultravisionagency.com)."],
       },
       {
         titre: "About the development",
@@ -182,10 +174,6 @@ export const mentions: Record<Langue, TexteConfidentialite> = {
         blocs: ["Cloudflare, Inc., 101 Townsend Street, San Francisco, CA 94107, Estados Unidos (cloudflare.com)"],
       },
       {
-        titre: "Diseño y desarrollo",
-        blocs: ["Ultravision (ultravisionagency.com)."],
-      },
-      {
         titre: "Sobre el proyecto",
         blocs: [
           "Las vistas 3D, fotos y planos son imágenes ilustrativas, sin valor contractual. Las superficies, calidades, precios y fechas son orientativos y pueden cambiar. Solo las escrituras firmadas ante notario comprometen a la sociedad.",
@@ -244,10 +232,6 @@ export const mentions: Record<Langue, TexteConfidentialite> = {
       {
         titre: "Hosting",
         blocs: ["Cloudflare, Inc., 101 Townsend Street, San Francisco, CA 94107, Stati Uniti (cloudflare.com)"],
-      },
-      {
-        titre: "Progettazione e sviluppo",
-        blocs: ["Ultravision (ultravisionagency.com)."],
       },
       {
         titre: "Sul progetto",
@@ -310,10 +294,6 @@ export const mentions: Record<Langue, TexteConfidentialite> = {
         blocs: ["Cloudflare, Inc., 101 Townsend Street, San Francisco, CA 94107, Verenigde Staten (cloudflare.com)"],
       },
       {
-        titre: "Ontwerp en ontwikkeling",
-        blocs: ["Ultravision (ultravisionagency.com)."],
-      },
-      {
         titre: "Over het project",
         blocs: [
           "De 3D-beelden, foto's en plattegronden zijn illustraties en niet contractueel bindend. Oppervlaktes, afwerking, prijzen en data zijn indicatief en kunnen wijzigen. Alleen de bij de notaris ondertekende aktes binden de onderneming.",
@@ -372,10 +352,6 @@ export const mentions: Record<Langue, TexteConfidentialite> = {
       {
         titre: "Vertskap",
         blocs: ["Cloudflare, Inc., 101 Townsend Street, San Francisco, CA 94107, USA (cloudflare.com)"],
-      },
-      {
-        titre: "Design og utvikling",
-        blocs: ["Ultravision (ultravisionagency.com)."],
       },
       {
         titre: "Om prosjektet",
@@ -438,11 +414,6 @@ export const mentions: Record<Langue, TexteConfidentialite> = {
         blocs: [
           "Cloudflare, Inc., 101 Townsend Street, San Francisco, CA 94107، الولايات المتحدة (cloudflare.com)",
         ],
-      },
-      {
-        titre: "التصميم والإنجاز",
-        /* La marque finale (U+200E) garde le point à droite du nom, écrit en lettres latines. */
-        blocs: ["Ultravision (ultravisionagency.com).‎"],
       },
       {
         titre: "معلومات عن البرنامج",

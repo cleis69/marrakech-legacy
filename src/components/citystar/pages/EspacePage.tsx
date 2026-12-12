@@ -1,4 +1,5 @@
 import { CalendrierSection } from "../CalendrierSection";
+import { DossierFormulaire } from "../dossier/sections";
 import { useDevise } from "../currency";
 import { Connexion } from "../espace/Connexion";
 import { useEspace } from "../espace/donnees";
@@ -42,6 +43,7 @@ export function EspacePage() {
             <Connexion t={te.connexion} erreurLien={etat.erreurLien} demander={demander} />
           </section>
           <CalendrierSection avecEspace={false} />
+          <DossierFormulaire />
         </>
       )}
       {etat.phase === "erreur" && (

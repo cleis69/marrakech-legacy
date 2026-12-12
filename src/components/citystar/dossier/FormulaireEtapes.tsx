@@ -24,6 +24,7 @@ import {
   paysProbable,
 } from "../indicatifs";
 import { merci } from "../merci";
+import { AgendaReservation, LienRendezVous } from "../rendezVous";
 import {
   signaler,
   signalerDebutGoogleAds,
@@ -83,7 +84,7 @@ export function FormulaireEtapes({
   selection?: Selection | null;
 }) {
   const { langue, devise, taux, t: site } = useDevise();
-  const { selection: selectionPage } = useSite();
+  const { selection: selectionPage, tunnel } = useSite();
   const selection = selectionDonnee !== undefined ? selectionDonnee : selectionPage;
   const t = textesDossier[langue].parcours;
   const fr = textesDossier.fr.parcours;
@@ -290,6 +291,8 @@ export function FormulaireEtapes({
             actif={reponses.budget === valeur}
             onClick={() => {
               debut();
+              /* La tranche choisie, pour savoir qui s'arrête ensuite au numéro (24/11/2026). */
+              signaler("formulaire_budget", { formulaire: id, budget: valeur });
               const reponse = { ...reponses, budget: valeur };
               setReponses(reponse);
               reponsesRef.current = reponse;
@@ -361,7 +364,13 @@ export function FormulaireEtapes({
               inputMode="tel"
               autoComplete="tel-national"
               value={numero}
-              onChange={(event) => setNumero(event.target.value)}
+              onChange={(event) => {
+                /* Premier chiffre tapé : distingue « n'a pas voulu donner son numéro » de
+                   « a commencé à l'écrire puis s'est arrêté » (24/11/2026). */
+                if (!numero && event.target.value)
+                  signaler("formulaire_numero_commence", { formulaire: id });
+                setNumero(event.target.value);
+              }}
               required
               aria-invalid={numeroSignale && numeroFaux ? true : undefined}
               aria-describedby={numeroSignale && numeroFaux ? `${id}-numero-faux` : undefined}
@@ -467,12 +476,22 @@ export function FormulaireEtapes({
           <span>{fin.whatsapp.titre}</span>
           <ChevronRight aria-hidden="true" />
         </a>
+        {/* Deuxième option à côté de la brochure (18/11/2026) : un appel vidéo réservé. */}
+        <LienRendezVous page="formulaire_fin" className="fe-option">
+          <span>{fin.video.titre}</span>
+          <ChevronRight aria-hidden="true" />
+        </LienRendezVous>
         <a className="fe-option" href={`tel:${contact.telephone}`}>
           <span>
             {fin.appeler.titre} · <bdi dir="ltr">{contact.telephoneAffiche}</bdi>
           </span>
           <ChevronRight aria-hidden="true" />
         </a>
+        {/* Hors page d'atterrissage, le calendrier en entier après le formulaire (18/11/2026). */}
+        {/* La page Contact a déjà son calendrier : pas de second dans la carte. */}
+        {!tunnel && !document.querySelector(".agenda:not(.agenda--compact)") && (
+          <AgendaReservation compact titre={fin.video.titre} texte={fin.video.texte} />
+        )}
       </>
     );
   }

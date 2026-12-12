@@ -7,6 +7,9 @@ import { canal, provenance } from "./provenance";
 /** Ce qu'un formulaire du site transmet : seul le téléphone (complet, avec indicatif) est obligatoire. */
 export type Demande = {
   nom: string;
+  /** Prénom et nom saisis séparément (formulaire des guides) : ils passent tels quels à HubSpot. */
+  prenom?: string;
+  nomFamille?: string;
   email: string;
   telephone: string;
   message: string;
@@ -28,7 +31,9 @@ export type Demande = {
  * Sans e-mail, seul le relais sait enregistrer la demande. Rend vrai si la demande est partie.
  */
 export async function envoyerDemande(d: Demande) {
-  const [prenom, ...reste] = d.nom.trim().split(/\s+/);
+  const [premier, ...suite] = d.nom.trim().split(/\s+/);
+  const prenom = d.prenom?.trim() || premier;
+  const reste = d.nomFamille?.trim() ? [d.nomFamille.trim()] : suite;
   const origine = provenance();
   const appareil = languesAppareil();
   const sequence = langueSequence(d.langue, appareil);
@@ -63,7 +68,9 @@ export async function envoyerDemande(d: Demande) {
     });
   try {
     const relayee = await envoi(hubspot.relais).catch(() => null);
-    const reponse = relayee?.ok || !d.email.trim() ? relayee : await envoi(hubspot.envoi);
+    /* Hors budget (09/12/2026) : jamais d'envoi direct à HubSpot, même si le relais ne répond pas. */
+    const horsBudget = ["moins_850k", "moins_800k"].includes(d.reponses["citystar_budget"] ?? "");
+    const reponse = relayee?.ok || !d.email.trim() || horsBudget ? relayee : await envoi(hubspot.envoi);
     return Boolean(reponse?.ok);
   } catch {
     return false;

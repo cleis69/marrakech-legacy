@@ -84,6 +84,9 @@ function donneesAccueil(langue: Langue, description: string) {
  * Balises communes à toutes les pages : titre, description, Open Graph, adresse
  * canonique et une variante par langue (le français fait office de version par défaut).
  */
+/** Adresse complète d'un chemin du site (« /guides » → https://…/guides). */
+export const absolue = (chemin: string) => `${SITE}${chemin}`;
+
 export function entete(
   langue: Langue,
   cle: string,
@@ -92,7 +95,20 @@ export function entete(
     description,
     prive = false,
     seule = false,
-  }: { titre: string; description: string; prive?: boolean; seule?: boolean },
+    traductions,
+    donnees,
+    type = "website",
+  }: {
+    titre: string;
+    description: string;
+    prive?: boolean;
+    seule?: boolean;
+    /** Chemins de la page dans les seules langues où elle existe (guides : français et anglais). */
+    traductions?: Partial<Record<Langue, string>>;
+    /** Données structurées propres à la page (article, fil d'Ariane…). */
+    donnees?: object;
+    type?: "website" | "article";
+  },
 ) {
   const ici = complete(langue, cle);
   return {
@@ -102,7 +118,7 @@ export function entete(
       ...(prive ? [{ name: "robots", content: "noindex" }] : []),
       { property: "og:title", content: titre },
       { property: "og:description", content: description },
-      { property: "og:type", content: "website" },
+      { property: "og:type", content: type },
       { property: "og:url", content: ici },
       { property: "og:site_name", content: "CITYSTAR" },
       { property: "og:locale", content: OG_LOCALE[langue] },
@@ -117,10 +133,21 @@ export function entete(
       /* Une page qui n'existe qu'en français (l'espace promoteur) n'annonce pas de traductions. */
       ...(seule
         ? []
-        : [
-            ...LANGUES.map((l) => ({ rel: "alternate", hrefLang: l, href: complete(l, cle) })),
-            { rel: "alternate", hrefLang: "x-default", href: complete("fr", cle) },
-          ]),
+        : traductions
+          ? [
+              ...Object.entries(traductions).map(([l, chemin]) => ({
+                rel: "alternate",
+                hrefLang: l,
+                href: `${SITE}${chemin}`,
+              })),
+              ...(traductions.fr
+                ? [{ rel: "alternate", hrefLang: "x-default", href: `${SITE}${traductions.fr}` }]
+                : []),
+            ]
+          : [
+              ...LANGUES.map((l) => ({ rel: "alternate", hrefLang: l, href: complete(l, cle) })),
+              { rel: "alternate", hrefLang: "x-default", href: complete("fr", cle) },
+            ]),
     ],
     scripts:
       cle === ""
@@ -130,6 +157,8 @@ export function entete(
               children: JSON.stringify(donneesAccueil(langue, description)),
             },
           ]
-        : [],
+        : donnees
+          ? [{ type: "application/ld+json", children: JSON.stringify(donnees) }]
+          : [],
   };
 }

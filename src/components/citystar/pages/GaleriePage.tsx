@@ -5,7 +5,7 @@ import { PageHeader } from "../PageHeader";
 import { useSite } from "../site";
 import { TourSection } from "../TourSection";
 import galerieBanniere from "@/assets/citystar/rendus/int-salon.webp";
-import { DossierAppel } from "../dossier/sections";
+import { DossierAppel, DossierFormulaire } from "../dossier/sections";
 
 export function GaleriePage() {
   const { t } = useDevise();
@@ -21,6 +21,7 @@ export function GaleriePage() {
       <Galerie />
       <ArchitectureSection />
       <TourSection onOpenTour={ouvrirVisite} />
+      <DossierFormulaire />
       <DossierAppel />
     </>
   );

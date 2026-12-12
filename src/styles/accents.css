@@ -1,0 +1,59 @@
+/* Éléments ajoutés le 18/11/2026 (esprit BNG IMMO / Panthera Designer, style CITYSTAR). */
+
+/* Petite étiquette au-dessus des titres : un point, des capitales espacées. */
+.eyebrow { display: inline-flex; align-items: center; gap: .55rem; font-size: .68rem; letter-spacing: .2em; text-transform: uppercase; color: var(--bronze-text); }
+.eyebrow::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+
+/* Mot souligné : le trait se trace de gauche à droite à l'arrivée du titre. */
+.sg { position: relative; display: inline-block; white-space: nowrap; }
+.sg-trait { position: absolute; left: -2%; right: -2%; bottom: -.18em; width: 104%; height: .32em; overflow: visible; }
+.sg-trait path { fill: none; stroke: var(--sand); stroke-width: 3; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 0; }
+.vu-actif .sg:not([data-visible]) .sg-trait path { stroke-dashoffset: 1; }
+.vu-actif .sg .sg-trait path { transition: stroke-dashoffset 1.1s var(--ease-out) .35s; }
+
+/* Garanties numérotées sur photo, en bande. */
+.gn { padding: clamp(3rem, 7vw, 6rem) 0; background: var(--paper); color: var(--ink); overflow: hidden; }
+.gn-tete { max-width: 1280px; margin: 0 auto 2rem; padding: 0 var(--gouttiere, 24px); }
+.gn-tete h2 { margin-top: .8rem; font: 400 clamp(2.2rem, 5vw, 4rem)/1.05 "Italiana", serif; }
+.gn-tete h2 .ton { color: var(--bronze-text); }
+.gn-bande { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(280px, 26rem); gap: 16px; overflow-x: auto; padding: 0 var(--gouttiere, 24px) 8px; scroll-snap-type: x mandatory; scroll-padding-inline: var(--gouttiere, 24px); scrollbar-width: none; }
+.gn-bande::-webkit-scrollbar { display: none; }
+.gn-bande li { position: relative; display: flex; align-items: flex-end; min-height: 30rem; overflow: hidden; border-radius: 22px; background: var(--ink); color: var(--cream); scroll-snap-align: start; }
+.gn-bande img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: var(--etalonnage); }
+.gn-voile { position: absolute; inset: 0; background: linear-gradient(180deg, color-mix(in oklab, var(--ink) 15%, transparent) 0%, transparent 35%, color-mix(in oklab, var(--ink) 88%, transparent) 100%); }
+.gn-numero { position: absolute; top: -.12em; right: .06em; font: 500 clamp(6.5rem, 11vw, 9.5rem)/1 "DM Sans", sans-serif; letter-spacing: -.06em; color: color-mix(in oklab, var(--cream) 88%, transparent); }
+.gn-repere { position: absolute; top: 1.4rem; left: 1.4rem; font-size: .7rem; letter-spacing: .2em; color: color-mix(in oklab, var(--cream) 80%, transparent); }
+.gn-texte { position: relative; display: grid; gap: .6rem; padding: 1.6rem 1.5rem 1.8rem; }
+.gn-texte::before { content: ""; width: 2.6rem; height: 1px; margin-bottom: .6rem; background: color-mix(in oklab, var(--cream) 55%, transparent); }
+.gn-texte h3 { font: 400 1.9rem/1.1 "Italiana", serif; }
+.gn-texte p { font-size: .92rem; line-height: 1.55; color: color-mix(in oklab, var(--cream) 82%, transparent); }
+
+/* Bandeau de photos qui défile en continu. */
+.bp { padding: 0 0 clamp(2rem, 5vw, 4rem); background: var(--paper); overflow: hidden; }
+.bp-piste { display: flex; gap: 14px; width: max-content; animation: bp-defile 60s linear infinite; }
+.bp:hover .bp-piste { animation-play-state: paused; }
+.bp img { width: clamp(220px, 24vw, 340px); aspect-ratio: 4 / 5; object-fit: cover; border-radius: 20px; filter: var(--etalonnage); }
+@keyframes bp-defile { to { transform: translateX(calc(-50% - 7px)); } }
+[dir="rtl"] .bp-piste { animation-direction: reverse; }
+
+/* Barre flottante : réserver un appel et WhatsApp (pages du site, hors page d'atterrissage). */
+.dock { position: fixed; z-index: 60; left: 50%; bottom: calc(14px + env(safe-area-inset-bottom, 0px)); display: flex; gap: 6px; padding: 6px; border-radius: 999px; background: color-mix(in oklab, var(--ink) 92%, transparent); backdrop-filter: blur(14px); box-shadow: 0 18px 40px -18px rgb(0 0 0 / .55), inset 0 0 0 1px color-mix(in oklab, var(--sand) 25%, transparent); transform: translate(-50%, 140%); opacity: 0; transition: transform .5s var(--ease-out), opacity .4s; }
+.dock.is-visible { transform: translate(-50%, 0); opacity: 1; }
+.dock a { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; min-height: 2.9rem; padding: 0 1.25rem; border-radius: 999px; font-size: .92rem; font-weight: 500; text-decoration: none; white-space: nowrap; }
+.dock svg { width: 1.05rem; height: 1.05rem; }
+.dock-rdv { background: var(--cream); color: var(--ink); }
+.dock-whatsapp { background: #25d366; color: #0b2a17; }
+.dock a:hover, .dock a:focus-visible { filter: brightness(1.05); }
+
+@media (max-width: 640px) {
+  .gn-bande { grid-auto-columns: 82%; gap: 10px; }
+  .gn-bande li { min-height: 25rem; }
+  .dock { left: 12px; right: 12px; transform: translateY(140%); }
+  .dock.is-visible { transform: none; }
+  .dock a { flex: 1; padding: 0 .8rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bp-piste { animation: none; }
+  .dock { transition: none; }
+}

@@ -17,5 +17,11 @@ BREVO_LISTE_ENTREE = "15"
 # Reçoit l'alerte « lead chaud » (appel sous 1 h) ; c'est aussi l'expéditeur, authentifié dans Brevo.
 ALERTE_EMAIL = "contact@citystarproperties.com"
 
+# Leads hors budget du site (09/12/2026) : gardés ici, sans HubSpot ni Brevo, jusqu'à leur copie
+# dans l'Excel du Mac de l'utilisateur. Secret à poser : HORS_BUDGET_CLE.
+[[kv_namespaces]]
+binding = "HORS_BUDGET"
+id = "2bc33f56b4204eefa81d5d5ca388f791"
+
 [observability]
 enabled = true

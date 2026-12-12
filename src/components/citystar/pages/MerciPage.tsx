@@ -1,4 +1,4 @@
-import { ArrowRight, MessageCircle, PhoneCall } from "lucide-react";
+import { ArrowRight, MessageCircle, PhoneCall, Video } from "lucide-react";
 import { useEffect } from "react";
 
 import { contact, gaucheADroite } from "@/config/citystar";
@@ -8,6 +8,7 @@ import { chemin } from "../liens";
 import { merci } from "../merci";
 import { signalerDemandeGoogleAds } from "../mesure";
 import { PageHeader } from "../PageHeader";
+import { AgendaReservation, rendezVousActif } from "../rendezVous";
 import banniere from "@/assets/citystar/rendus/ext-piscine-soir.webp";
 
 /** Après un formulaire de pub : WhatsApp avec le message prêt, l'appel, ou les villas. */
@@ -23,6 +24,10 @@ export function MerciPage() {
 
   const choix = [
     { href: whatsapp, titre: t.whatsapp.titre, texte: t.whatsapp.texte, icone: MessageCircle },
+    /* Appel vidéo réservé (18/11/2026), seulement si la page Google Agenda est renseignée. */
+    ...(rendezVousActif()
+      ? [{ href: contact.rendezVous, titre: t.video.titre, texte: t.video.texte, icone: Video }]
+      : []),
     {
       href: `tel:${contact.telephone}`,
       titre: t.appeler.titre,
@@ -68,6 +73,7 @@ export function MerciPage() {
           ))}
         </ul>
       </section>
+      <AgendaReservation titre={t.video.titre} texte={t.video.texte} />
     </>
   );
 }

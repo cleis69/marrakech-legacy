@@ -4,6 +4,8 @@
  */
 import { LANGUES, type Langue } from "@/config/citystar";
 
+import { GUIDES } from "./guides/slugs";
+
 /** Préfixe d'adresse d'une langue : rien pour le français, /en, /es, /it, /nl, /no, /ar pour les autres. */
 export const prefixe = (langue: Langue) => (langue === "fr" ? "" : `/${langue}`);
 
@@ -101,6 +103,12 @@ export function memePage(pathname: string, vers: Langue) {
     .slice(depart === "fr" ? 0 : depart.length + 1)
     .replace(/^\//, "");
   const [tete = "", ...reste] = versFrancais(sous).split("/");
+  /* Les guides n'existent qu'en français et en anglais : les autres langues mènent à l'anglais. */
+  if (tete === "guides") {
+    const cible = vers === "fr" ? "fr" : "en";
+    const guide = GUIDES.find((g) => g.fr === reste[0] || g.en === reste[0]);
+    return chemin(cible, guide ? `guides/${guide[cible]}` : "guides");
+  }
   return chemin(vers, tete ? [slug(tete, vers), ...reste].join("/") : "");
 }
 

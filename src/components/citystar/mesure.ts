@@ -82,6 +82,32 @@ export function signaler(evenement: string, details: Record<string, string> = {}
   const fenetre = window as typeof window & { dataLayer?: unknown[] };
   fenetre.dataLayer = fenetre.dataLayer ?? [];
   fenetre.dataLayer.push({ event: evenement, ...details });
+  signalerClarity(evenement, details);
+}
+
+/**
+ * Les mêmes étapes envoyées à Clarity (24/11/2026) : du 17 au 23/11, 97 visiteurs ont choisi un
+ * budget et 8 seulement ont laissé leur numéro, sans que l'on sache où ni pourquoi les autres
+ * s'arrêtent. Chaque étape devient un événement Clarity (« formulaire_etape_2 »,
+ * « formulaire_incomplet_telephone_longueur »…), le budget choisi et le formulaire deviennent des
+ * balises de la session : on filtre les enregistrements sur « a choisi un budget, n'a pas envoyé ».
+ * Rien de ce qui est tapé n'est transmis, seulement des étapes et des tranches de budget.
+ */
+type Clarity = (...args: unknown[]) => void;
+const clarityEnAttente: unknown[][] = [];
+
+function clarity(...args: unknown[]) {
+  const fenetre = window as typeof window & { clarity?: Clarity };
+  if (fenetre.clarity) fenetre.clarity(...args);
+  else clarityEnAttente.push(args);
+}
+
+function signalerClarity(evenement: string, details: Record<string, string>) {
+  const { etape, champ, formulaire, budget } = details;
+  const precision = etape ?? champ;
+  clarity("event", precision ? `${evenement}_${precision}` : evenement);
+  if (formulaire) clarity("set", "formulaire", formulaire);
+  if (budget) clarity("set", "budget", budget);
 }
 
 /**
@@ -256,6 +282,8 @@ export function chargerClarity() {
     const clarity = (...args: unknown[]) => void file.push(args);
     (clarity as unknown as { q: unknown[] }).q = file;
     fenetre.clarity = clarity;
+    /* Les étapes du formulaire signalées avant le chargement passent dans la file de Clarity. */
+    clarityEnAttente.splice(0).forEach((args) => clarity(...args));
     const script = document.createElement("script");
     script.async = true;
     script.src = `https://www.clarity.ms/tag/${PROJET_CLARITY}`;
