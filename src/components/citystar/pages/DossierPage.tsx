@@ -1,30 +1,42 @@
-import { DossierAppel, DossierFormulaire, Bandeau, FicheVilla, Garanties } from "../dossier/sections";
+import {
+  ModeleCalcul,
+  ModeleChantier,
+  ModeleChoix,
+  ModeleDehors,
+  ModeleFinal,
+  ModeleFormulaire,
+  ModeleLieu,
+  ModeleOuverture,
+  ModeleVilla,
+} from "../dossier/modele";
+import { Bandeau } from "../dossier/sections";
 import { QuestionsSection } from "../QuestionsSection";
 
 /**
  * Page d'atterrissage des publicités : une seule action, recevoir la liste des dernières villas
  * disponibles.
  *
- * 09/12/2026, demande de l'utilisateur (« affiche directement le remplissage du formulaire et
- * diminue la longueur totale de la page ») : le formulaire en étapes est la première chose vue,
- * avec un en-tête réduit sur téléphone, et la page passe d'environ 7 900 à 3 500 pixels de haut
- * sur téléphone. Retirés : l'ouverture plein écran (titre, trois chiffres, bouton), la villa pièce
- * par pièce, le calendrier de livraison et la visite 360°. Le 09/12, aucune des 17 visites venues
- * de Meta n'avait cliqué ni touché le formulaire, qui était alors placé sous l'ouverture.
- * Restent, sous le formulaire : ce que l'on achète, les garanties, les questions et un dernier
- * appel qui ramène au formulaire.
+ * 15/12/2026, demande de l'utilisateur : page refaite sur la disposition d'un modèle choisi par lui,
+ * dans le style CITYSTAR. Ouverture (titre, prix, photos), formulaire, échéancier à calculer,
+ * chantier, pièces, extérieurs, emplacement, choix restant, questions, formulaire rappelé.
+ * Elle remplace la version courte du 09/12/2026 (formulaire en premier). À surveiller : avant cette
+ * version courte, aucune des 17 visites venues de Meta n'avait atteint le formulaire placé sous
+ * l'ouverture. C'est pourquoi l'ouverture reste courte sur téléphone.
  */
 export function DossierPage() {
   return (
-    <>
-      {/* Bandeau défilant tout en haut (16/11/2026) : villas restantes, liste des disponibilités. */}
+    <div className="mo">
       <Bandeau />
-      <DossierFormulaire enHaut />
-      {/* Ce que l'on achète (16/11/2026) : six points et un aperçu flouté du plan. */}
-      <FicheVilla />
-      <Garanties />
+      <ModeleOuverture />
+      <ModeleFormulaire />
+      <ModeleCalcul />
+      <ModeleChantier />
+      <ModeleVilla />
+      <ModeleDehors />
+      <ModeleLieu />
+      <ModeleChoix />
       <QuestionsSection />
-      <DossierAppel />
-    </>
+      <ModeleFinal />
+    </div>
   );
 }

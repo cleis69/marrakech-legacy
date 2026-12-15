@@ -23,7 +23,7 @@ type Texte = {
 
 /* Mêmes mots que la série « Le chantier avance » des réseaux (02/11/2026) ; l'arabe est à faire
    relire par un locuteur natif. Seulement l'année, jamais le mois : les photos ont quelques mois. */
-const TEXTES: Record<Langue, Texte> = {
+export const TEXTES_CHANTIER: Record<Langue, Texte> = {
   fr: {
     kicker: "Avancement du chantier · 2026",
     titre: "Le chantier avance",
@@ -151,7 +151,7 @@ const PHOTOS = [
  */
 export function ChantierSection() {
   const { langue } = useDevise();
-  const t = TEXTES[langue];
+  const t = TEXTES_CHANTIER[langue];
   return (
     <section className="ch" aria-labelledby="ch-titre">
       <div className="ch-tete" data-vu="">

@@ -77,11 +77,14 @@ export function FormulaireEtapes({
   id,
   classe,
   selection: selectionDonnee,
+  entete,
 }: {
   id: string;
   classe: string;
   /** Réponses d'un outil (panneau « Être rappelé ») ; sinon, celles de la page. */
   selection?: Selection | null;
+  /** Remplace la photo et le titre de la carte (page d'atterrissage : le nombre de villas restantes). */
+  entete?: React.ReactNode;
 }) {
   const { langue, devise, taux, t: site } = useDevise();
   const { selection: selectionPage, tunnel } = useSite();
@@ -108,8 +111,10 @@ export function FormulaireEtapes({
     setPays((actuel) => actuel || paysProbable(langue));
   }, [langue]);
 
-  const depart = prixVilla(typeDepart, devise, taux);
-  const prixDepart = `${depart.approximatif ? "≈ " : ""}${formatPrix(depart.montant, devise, langue)}`;
+  /* Page d'atterrissage : le prix est en euros, comme les budgets proposés juste en dessous. */
+  const deviseDepart = entete ? "EUR" : devise;
+  const depart = prixVilla(typeDepart, deviseDepart, taux);
+  const prixDepart = `${depart.approximatif ? "≈ " : ""}${formatPrix(depart.montant, deviseDepart, langue)}`;
 
   function debut() {
     if (commence) return;
@@ -497,22 +502,24 @@ export function FormulaireEtapes({
   }
 
   return (
-    <div id={id} className={`fe ${classe}`}>
-      <div className="fe-entete">
-        <img
-          src={photo}
-          alt=""
-          aria-hidden="true"
-          loading="lazy"
-          decoding="async"
-          width="828"
-          height="466"
-        />
-        <div>
-          <p className="fe-kicker">{t.kicker}</p>
-          <h2>{t.titre}</h2>
+    <div id={id} className={`fe ${entete ? "fe--cadre " : ""}${classe}`}>
+      {entete ?? (
+        <div className="fe-entete">
+          <img
+            src={photo}
+            alt=""
+            aria-hidden="true"
+            loading="lazy"
+            decoding="async"
+            width="828"
+            height="466"
+          />
+          <div>
+            <p className="fe-kicker">{t.kicker}</p>
+            <h2>{t.titre}</h2>
+          </div>
         </div>
-      </div>
+      )}
       <div className="fe-corps">
         {etape < FIN && (
           <div className="fe-progression" aria-hidden="true">
